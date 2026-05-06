@@ -12,7 +12,7 @@ This is **not a demo or prototype**—it's a scalable admin subsystem built with
 
 - ✅ **Works independently** with mock data (no backend blocking)
 - ✅ **Zero refactoring** needed for backend integration (service layer abstraction)
-- ✅ **Type-safe** with TypeScript
+- ✅ **Modern JavaScript** with React 18
 - ✅ **Production-ready** code quality
 - ✅ **Responsive** modern UI
 - ✅ **Well-documented** for team collaboration
@@ -60,7 +60,7 @@ This is **not a demo or prototype**—it's a scalable admin subsystem built with
 
 - **Service Layer:** ApiService abstraction for mock→API migration
 - **Custom Hooks:** Clean data access patterns (useQuizzes, useQuestions, etc.)
-- **Type Safety:** Full TypeScript with strict mode
+- **Clean Code:** Modern ES6+ JavaScript
 - **Components:** 20+ reusable, modular components
 - **Utils:** Validation, formatting, export functions
 - **Styling:** Tailwind CSS with custom theme
@@ -112,8 +112,8 @@ src/
 ├── mock/                    → Mock data & helpers
 ├── utils/                   → Validation, formatting, utilities
 ├── constants/               → App constants & configs
-├── types/                   → TypeScript interfaces
-└── App.tsx                  → Main app with routing
+├── types/                   → Type definitions (JSDoc)
+└── App.js                   → Main app with routing
 ```
 
 ---
@@ -199,7 +199,7 @@ Full integration guide: [SETUP_README.md](./SETUP_README.md)
 
 | Layer | Tech |
 |-------|------|
-| **UI Framework** | React 18 + TypeScript |
+| **UI Framework** | React 18 + JavaScript (ES6+) |
 | **Styling** | Tailwind CSS |
 | **Routing** | React Router v6 |
 | **Build** | Vite |
@@ -212,7 +212,7 @@ Full integration guide: [SETUP_README.md](./SETUP_README.md)
 
 ## ✅ Quality Checklist
 
-- ✅ TypeScript strict mode
+- ✅ JSDoc type annotations for IDE support
 - ✅ No prop drilling (hooks & context ready)
 - ✅ Separation of concerns
 - ✅ Reusable components
@@ -272,7 +272,7 @@ REACT_APP_NODE_ENV=production
 
 ### Current
 - Client-side input validation
-- Type safety with TypeScript
+- Code clarity with JSDoc annotations
 
 ### Recommended for Production
 - HTTPS only
@@ -310,10 +310,10 @@ See QUICKSTART.md for more help.
 ## 🎓 Learning Resources
 
 ### For Understanding the Code
-1. Start with `src/App.tsx` - routing structure
-2. Check `src/pages/DashboardPage.tsx` - simple page example
-3. Review `src/services/quizService.ts` - service pattern
-4. Study `src/components/common/Button.tsx` - component pattern
+1. Start with `src/App.js` - routing structure
+2. Check `src/pages/DashboardPage.js` - simple page example
+3. Review `src/services/quizService.js` - service pattern
+4. Study `src/components/common/Button.js` - component pattern
 
 ### For Integration
 1. Read SETUP_README.md - backend requirements
@@ -328,13 +328,13 @@ See QUICKSTART.md for more help.
 - Create new features in `src/components/`
 - Use existing services in `src/services/`
 - Add types to `src/types/`
-- Export from `index.ts` files
+- Export from `index.js` files
 
 ### For Backend Developers
 - See API contract in SETUP_README.md
 - Implement listed endpoints
 - Return consistent response format
-- Use field names from TypeScript interfaces
+- Use field names from JSDoc type definitions
 
 ### For DevOps/Deployment
 - Run `npm run build`
@@ -382,7 +382,7 @@ After backend integration:
 
 ### Code Quality Notes
 
-- All components properly typed with TypeScript
+- All components properly documented with JSDoc
 - Service layer completely decoupled from UI
 - Consistent error handling throughout
 - Mock data structure matches real API expectations
@@ -395,7 +395,7 @@ After backend integration:
 ## 💡 Key Innovations
 
 1. **Service Abstraction:** Mock data can be swapped for real API without component changes
-2. **Type Safety:** Full TypeScript ensures developer experience and prevents bugs
+2. **Code Clarity:** JSDoc annotations provide IDE support and documentation
 3. **Modular Design:** 20+ reusable components
 4. **Architecture Ready:** All decisions documented in ARCHITECTURE.md
 5. **Production Ready:** Not a prototype—this is real, maintainable code

@@ -1,14 +1,14 @@
-# Technical Reference Card
+﻿# Technical Reference Card
 
-## 🚀 Project Overview
+## ðŸš€ Project Overview
 
 **Quiz Platform Admin** - Production-ready Quiz Management Module  
 **Status:** Feature Complete | API Integration Ready  
-**Tech Stack:** React 18 + TypeScript + Tailwind CSS + Vite
+**Tech Stack:** React 18 + JavaScript (ES6+) + Tailwind CSS + Vite
 
 ---
 
-## 📦 Installation & Setup
+## ðŸ“¦ Installation & Setup
 
 ```bash
 # Clone and setup
@@ -29,12 +29,11 @@ cp .env.example .env       # Create env file
 
 ---
 
-## 🗂️ Key Files Reference
+## ðŸ—‚ï¸ Key Files Reference
 
 ### Configuration
 ```
-tsconfig.json              # TypeScript config
-vite.config.ts             # Vite build config
+vite.config.js             # Vite build config
 tailwind.config.js         # Tailwind theme
 postcss.config.cjs         # CSS processing
 package.json               # Dependencies & scripts
@@ -52,16 +51,16 @@ QUICKSTART.md             # Quick reference
 ### Source Code
 ```
 src/
-  App.tsx                 # Main app with routing
-  main.tsx                # Entry point
+  App.js                  # Main app with routing
+  main.js                 # Entry point
   index.css               # Global styles
   
   pages/                  # Page components
-    DashboardPage.tsx
-    QuizManagementPage.tsx
-    QuizEditorPage.tsx
-    QuestionManagementPage.tsx
-    QuestionBankPage.tsx
+    DashboardPage.js
+    QuizManagementPage.js
+    QuizEditorPage.js
+    QuestionManagementPage.js
+    QuestionBankPage.js
   
   components/common/      # Reusable UI components (20+)
   components/quiz-builder/
@@ -74,38 +73,38 @@ src/
   mock/                   # Mock data
   utils/                  # Utility functions
   constants/              # App constants
-  types/                  # TypeScript interfaces
+  types/                  # Type definitions (JSDoc)
 ```
 
 ---
 
-## 🎯 Three Main Modules
+## ðŸŽ¯ Three Main Modules
 
 ### T8: Quiz Creation & Edit
-- **File:** `src/pages/QuizEditorPage.tsx`
+- **File:** `src/pages/QuizEditorPage.js`
 - **Components:** QuizSettingsPanel, QuestionSelector, QuizPublishPanel
 - **Features:** Create, edit, configure, publish quizzes
 - **Services Used:** quizService, questionService
 
 ### T9: Question CRUD & Import
-- **File:** `src/pages/QuestionManagementPage.tsx`
+- **File:** `src/pages/QuestionManagementPage.js`
 - **Components:** QuestionForm, FileUpload, ImportErrorView
 - **Features:** Create/edit/delete questions, CSV/JSON import
 - **Services Used:** questionService, importService
 
 ### T10: Question Bank
-- **File:** `src/pages/QuestionBankPage.tsx`
+- **File:** `src/pages/QuestionBankPage.js`
 - **Components:** FilterBar, QuestionPreview, Table, Pagination
 - **Features:** Browse, filter, search, select questions
 - **Services Used:** questionService
 
 ---
 
-## 🏗️ Architecture Patterns
+## ðŸ—ï¸ Architecture Patterns
 
-### Service Layer (Mock → API Migration)
+### Service Layer (Mock â†’ API Migration)
 
-```typescript
+```javascript
 // Pattern: Services handle all data operations
 class QuizService extends ApiService {
   // Currently: simulateApiCall(data)
@@ -123,7 +122,7 @@ interface ApiResponse<T> {
 
 ### Custom Hooks (Data Access)
 
-```typescript
+```javascript
 // Pattern: Encapsulate service calls with state
 export const useQuizzes = (params?) => {
   const [data, setData] = useState([]);
@@ -142,7 +141,7 @@ export const useQuizzes = (params?) => {
 
 ### Components (UI Only)
 
-```typescript
+```javascript
 // Pattern: Components receive data via props/hooks
 const QuizList = () => {
   const { data: quizzes, loading } = useQuizzes();
@@ -155,10 +154,10 @@ const QuizList = () => {
 
 ---
 
-## 📝 Type Definitions
+## ðŸ“ Type Definitions
 
 ### Core Types
-```typescript
+```javascript
 // Quiz
 interface Quiz {
   id: string;
@@ -191,14 +190,14 @@ interface ApiResponse<T> {
 }
 ```
 
-See `src/types/index.ts` for all type definitions.
+See `src/types/index.js` for all type definitions.
 
 ---
 
-## 🔧 Service Methods Quick Reference
+## ðŸ”§ Service Methods Quick Reference
 
 ### Quiz Service
-```typescript
+```javascript
 quizService.getAllQuizzes(params)         // List with pagination
 quizService.getQuizById(id)               // Get single
 quizService.createQuiz(data)              // Create
@@ -210,7 +209,7 @@ quizService.getQuizStats()                // Statistics
 ```
 
 ### Question Service
-```typescript
+```javascript
 questionService.getAllQuestions(params)   // List with filters
 questionService.getQuestionById(id)       // Get single
 questionService.createQuestion(data)      // Create
@@ -223,7 +222,7 @@ questionService.getTags()                 // Get tags
 ```
 
 ### Import Service
-```typescript
+```javascript
 importService.parseCSV(file)              // Parse CSV
 importService.parseJSON(file)             // Parse JSON
 importService.validateFile(file)          // Validate
@@ -234,10 +233,10 @@ importService.getImportTemplate(format)   // Get template
 
 ---
 
-## 🎨 Component Library
+## ðŸŽ¨ Component Library
 
 ### Common Components
-```typescript
+```javascript
 // Layout
 <Card title="Title" action={<>}>
 <Badge variant="success">Label</Badge>
@@ -265,7 +264,7 @@ importService.getImportTemplate(format)   // Get template
 
 ---
 
-## 🔌 Backend Integration Checklist
+## ðŸ”Œ Backend Integration Checklist
 
 ### Prerequisites
 - [ ] Backend API ready
@@ -292,7 +291,7 @@ importService.getImportTemplate(format)   // Get template
 
 ---
 
-## 🚢 Deployment Checklist
+## ðŸš¢ Deployment Checklist
 
 ### Pre-Deployment
 - [ ] Update API URL in `.env`
@@ -328,7 +327,7 @@ vercel
 
 ---
 
-## 🐛 Debugging Guide
+## ðŸ› Debugging Guide
 
 ### Browser DevTools
 - **Elements:** Check component structure
@@ -337,7 +336,7 @@ vercel
 - **Performance:** Check load times
 
 ### Code Debugging
-```typescript
+```javascript
 // Add console logs
 console.log('Data:', data);
 
@@ -362,7 +361,7 @@ debugger; // pauses execution
 
 ---
 
-## 📊 Performance Tips
+## ðŸ“Š Performance Tips
 
 ### Development
 - Use React DevTools to track renders
@@ -377,11 +376,11 @@ debugger; // pauses execution
 
 ---
 
-## 🔒 Security Considerations
+## ðŸ”’ Security Considerations
 
 ### Current
 - Client-side validation
-- TypeScript type safety
+- Code clarity with JSDoc annotations
 
 ### Recommended
 - HTTPS for API calls
@@ -393,7 +392,7 @@ debugger; // pauses execution
 
 ---
 
-## 📚 Documentation Index
+## ðŸ“š Documentation Index
 
 | Document | When to Read |
 |----------|--------------|
@@ -405,14 +404,14 @@ debugger; // pauses execution
 
 ---
 
-## 🎓 Learning Paths
+## ðŸŽ“ Learning Paths
 
 ### Understanding the Code
-1. Start: `src/App.tsx`
-2. Then: `src/pages/DashboardPage.tsx`
-3. Dive: `src/services/quizService.ts`
-4. Learn: `src/hooks/index.ts`
-5. Study: `src/components/common/Button.tsx`
+1. Start: `src/App.js`
+2. Then: `src/pages/DashboardPage.js`
+3. Dive: `src/services/quizService.js`
+4. Learn: `src/hooks/index.js`
+5. Study: `src/components/common/Button.js`
 
 ### Adding a Feature
 1. Define type in `src/types/`
@@ -420,7 +419,7 @@ debugger; // pauses execution
 3. Create hook in `src/hooks/`
 4. Build component in `src/components/`
 5. Add page in `src/pages/`
-6. Add route in `src/App.tsx`
+6. Add route in `src/App.js`
 
 ### Debugging API
 1. Check `src/services/` for method
@@ -431,7 +430,7 @@ debugger; // pauses execution
 
 ---
 
-## 🎯 Quick Commands
+## ðŸŽ¯ Quick Commands
 
 ```bash
 # Install & run
@@ -454,7 +453,7 @@ npm run build && npm run preview  # Test production build
 
 ---
 
-## 📞 Support & Help
+## ðŸ“ž Support & Help
 
 - **Quick Help:** QUICKSTART.md
 - **Integration Help:** SETUP_README.md

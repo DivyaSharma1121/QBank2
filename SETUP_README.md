@@ -1,6 +1,6 @@
 # 📚 Quiz Platform Admin - Integration Setup Guide
 
-A production-ready Quiz Management Admin Panel featuring Quiz Creation, Question CRUD, and Question Bank management. **Currently powered by mock data, designed for seamless backend integration.**
+A production-ready Quiz Management Admin Panel featuring Quiz Creation, Question CRUD, and Question Bank management. Built with React 18 and modern JavaScript (ES6+). **Currently powered by mock data, designed for seamless backend integration.**
 
 ## Table of Contents
 
@@ -107,7 +107,7 @@ Backend APIs
 - Service layer abstraction
 - Custom React hooks
 - Mock data simulation
-- Type-safe with TypeScript
+- Type clarity with JSDoc annotations
 - Modular components
 - Utility functions
 - Constants management
@@ -149,69 +149,68 @@ Development server runs on `http://localhost:3000`
 ```
 src/
 ├── pages/                          # Page components
-│   ├── DashboardPage.tsx          # Main dashboard (T8, T9, T10 overview)
-│   ├── QuizManagementPage.tsx     # Quiz listing (T8)
-│   ├── QuizEditorPage.tsx         # Quiz creation/edit (T8)
-│   ├── QuestionManagementPage.tsx # Question listing (T9)
-│   └── QuestionBankPage.tsx       # Question bank (T10)
+│   ├── DashboardPage.js          # Main dashboard (T8, T9, T10 overview)
+│   ├── QuizManagementPage.js     # Quiz listing (T8)
+│   ├── QuizEditorPage.js         # Quiz creation/edit (T8)
+│   ├── QuestionManagementPage.js # Question listing (T9)
+│   └── QuestionBankPage.js       # Question bank (T10)
 │
 ├── components/
 │   ├── common/                     # Reusable UI components
-│   │   ├── Button.tsx
-│   │   ├── FormInputs.tsx         # Input, Textarea, Select, Checkbox
-│   │   ├── Layout.tsx             # Card, Badge, Alert, Spinner
-│   │   ├── Modal.tsx              # Modal, Drawer, Tabs, Accordion
-│   │   └── Table.tsx              # Table, Pagination
+│   │   ├── Button.js
+│   │   ├── FormInputs.js         # Input, Textarea, Select, Checkbox
+│   │   ├── Layout.js             # Card, Badge, Alert, Spinner
+│   │   ├── Modal.js              # Modal, Drawer, Tabs, Accordion
+│   │   └── Table.js              # Table, Pagination
 │   │
 │   ├── quiz-builder/              # Quiz editing components
-│   │   ├── QuizSettingsPanel.tsx
-│   │   ├── QuestionSelector.tsx
-│   │   └── QuizPublishPanel.tsx
+│   │   ├── QuizSettingsPanel.js
+│   │   ├── QuestionSelector.js
+│   │   └── QuizPublishPanel.js
 │   │
 │   ├── question-form/             # Question editing
-│   │   └── QuestionForm.tsx
+│   │   └── QuestionForm.js
 │   │
 │   ├── question-bank/             # Question bank components
-│   │   ├── FilterBar.tsx
-│   │   └── QuestionPreview.tsx
+│   │   ├── FilterBar.js
+│   │   └── QuestionPreview.js
 │   │
 │   └── import/                     # Import components
-│       ├── FileUpload.tsx
-│       └── ImportErrorView.tsx
+│       ├── FileUpload.js
+│       └── ImportErrorView.js
 │
 ├── services/                       # Service layer (API abstraction)
-│   ├── ApiService.ts              # Base service class
-│   ├── quizService.ts             # Quiz CRUD operations
-│   ├── questionService.ts         # Question CRUD operations
-│   ├── importService.ts           # File import handling
-│   └── index.ts
+│   ├── ApiService.js              # Base service class
+│   ├── quizService.js             # Quiz CRUD operations
+│   ├── questionService.js         # Question CRUD operations
+│   ├── importService.js           # File import handling
+│   └── index.js
 │
 ├── hooks/                          # Custom React hooks
-│   └── index.ts                    # useQuizzes, useQuestions, etc.
+│   └── index.js                    # useQuizzes, useQuestions, etc.
 │
 ├── mock/                           # Mock data layer
-│   └── data.ts                     # Mock quizzes, questions, helpers
+│   └── data.js                     # Mock quizzes, questions, helpers
 │
 ├── utils/                          # Utility functions
-│   └── index.ts                    # Validation, formatting, export functions
+│   └── index.js                    # Validation, formatting, export functions
 │
 ├── constants/                      # Application constants
-│   └── index.ts                    # DIFFICULTY_LEVELS, QUESTION_TYPES, etc.
+│   └── index.js                    # DIFFICULTY_LEVELS, QUESTION_TYPES, etc.
 │
-├── types/                          # TypeScript type definitions
-│   └── index.ts                    # Quiz, Question, ImportResult, etc.
+├── types/                          # Type definitions (JSDoc)
+│   └── index.js                    # Quiz, Question, ImportResult, etc.
 │
 ├── store/                          # State management (ready for Zustand)
 │   └── (empty - ready for integration)
 │
-├── App.tsx                         # Main app with routing
-├── main.tsx                        # Entry point
+├── App.js                         # Main app with routing
+├── main.js                        # Entry point
 └── index.css                       # Global styles & Tailwind
 
 config/
 ├── package.json
-├── tsconfig.json
-├── vite.config.ts
+├── vite.config.js
 ├── tailwind.config.js
 ├── postcss.config.cjs
 └── index.html
@@ -231,53 +230,53 @@ Services are the **single source of truth** for data operations. They:
 
 ### Quiz Service
 
-```typescript
-// services/quizService.ts
+```javascript
+// services/quizService.js
 class QuizService extends ApiService {
-  async getAllQuizzes(params?: PaginationParams): Promise<ApiResponse<PaginatedResponse<Quiz>>>
-  async getQuizById(quizId: string): Promise<ApiResponse<Quiz>>
-  async createQuiz(quizData: Partial<Quiz>): Promise<ApiResponse<Quiz>>
-  async updateQuiz(quizId: string, quizData: Partial<Quiz>): Promise<ApiResponse<Quiz>>
-  async deleteQuiz(quizId: string): Promise<ApiResponse<{ success: boolean }>>
-  async publishQuiz(quizId: string): Promise<ApiResponse<Quiz>>
-  async archiveQuiz(quizId: string): Promise<ApiResponse<Quiz>>
-  async addQuestionsToQuiz(quizId: string, questionIds: string[]): Promise<ApiResponse<Quiz>>
-  async getQuizStats(): Promise<ApiResponse<any>>
+  // async getAllQuizzes(params) -> Promise<ApiResponse<PaginatedResponse<Quiz>>>
+  // async getQuizById(quizId) -> Promise<ApiResponse<Quiz>>
+  // async createQuiz(quizData) -> Promise<ApiResponse<Quiz>>
+  // async updateQuiz(quizId, quizData) -> Promise<ApiResponse<Quiz>>
+  // async deleteQuiz(quizId) -> Promise<ApiResponse<{ success: boolean }>>
+  // async publishQuiz(quizId) -> Promise<ApiResponse<Quiz>>
+  // async archiveQuiz(quizId) -> Promise<ApiResponse<Quiz>>
+  // async addQuestionsToQuiz(quizId, questionIds) -> Promise<ApiResponse<Quiz>>
+  // async getQuizStats() -> Promise<ApiResponse<any>>
 }
 ```
 
 ### Question Service
 
-```typescript
-// services/questionService.ts
+```javascript
+// services/questionService.js
 class QuestionService extends ApiService {
-  async getAllQuestions(params?: PaginationParams & Partial<FilterOptions>): Promise<...>
-  async getQuestionById(questionId: string): Promise<ApiResponse<Question>>
-  async createQuestion(questionData: Partial<Question>): Promise<ApiResponse<Question>>
-  async updateQuestion(questionId: string, questionData: Partial<Question>): Promise<...>
-  async deleteQuestion(questionId: string): Promise<ApiResponse<{ success: boolean }>>
-  async deleteQuestions(questionIds: string[]): Promise<ApiResponse<{ deleted: number }>>
-  async searchQuestions(searchTerm: string, filters?: Partial<FilterOptions>): Promise<...>
-  async getQuestionsByCategory(category: string): Promise<ApiResponse<Question[]>>
-  async getQuestionsByDifficulty(difficulty: string): Promise<ApiResponse<Question[]>>
-  async validateQuestion(questionData: Partial<Question>): Promise<...>
-  async getCategories(): Promise<ApiResponse<string[]>>
-  async getTags(): Promise<ApiResponse<string[]>>
-  async getQuestionStats(): Promise<ApiResponse<any>>
+  // async getAllQuestions(params) -> Promise<...>
+  // async getQuestionById(questionId) -> Promise<ApiResponse<Question>>
+  // async createQuestion(questionData) -> Promise<ApiResponse<Question>>
+  // async updateQuestion(questionId, questionData) -> Promise<...>
+  // async deleteQuestion(questionId) -> Promise<ApiResponse<{ success: boolean }>>
+  // async deleteQuestions(questionIds) -> Promise<ApiResponse<{ deleted: number }>>
+  // async searchQuestions(searchTerm, filters) -> Promise<...>
+  // async getQuestionsByCategory(category) -> Promise<ApiResponse<Question[]>>
+  // async getQuestionsByDifficulty(difficulty) -> Promise<ApiResponse<Question[]>>
+  // async validateQuestion(questionData) -> Promise<...>
+  // async getCategories() -> Promise<ApiResponse<string[]>>
+  // async getTags() -> Promise<ApiResponse<string[]>>
+  // async getQuestionStats() -> Promise<ApiResponse<any>>
 }
 ```
 
 ### Import Service
 
-```typescript
-// services/importService.ts
+```javascript
+// services/importService.js
 class ImportService extends ApiService {
-  async parseCSV(file: File): Promise<ApiResponse<ImportedRow[]>>
-  async parseJSON(file: File): Promise<ApiResponse<ImportedRow[]>>
-  validateFile(file: File, maxSize?: number): ApiResponse<boolean>
-  async importQuestions(file: File): Promise<ApiResponse<ImportResult>>
-  async generatePreview(file: File, maxRows?: number): Promise<ApiResponse<any>>
-  getImportTemplate(format: 'csv' | 'json'): string
+  // async parseCSV(file) -> Promise<ApiResponse<ImportedRow[]>>
+  // async parseJSON(file) -> Promise<ApiResponse<ImportedRow[]>>
+  // validateFile(file, maxSize) -> ApiResponse<boolean>
+  // async importQuestions(file) -> Promise<ApiResponse<ImportResult>>
+  // async generatePreview(file, maxRows) -> Promise<ApiResponse<any>>
+  // getImportTemplate(format) -> string
 }
 ```
 
@@ -327,20 +326,20 @@ GET    /api/import/template/:format    # Get import template (csv/json)
 ### Step 2: Replace Mock Data in Services
 
 **Before:**
-```typescript
-// services/quizService.ts
-async getAllQuizzes(params?: PaginationParams) {
+```javascript
+// services/quizService.js
+async getAllQuizzes(params) {
   // Returns mock data simulation
   return this.simulateApiCall({...});
 }
 ```
 
 **After:**
-```typescript
-// services/quizService.ts
+```javascript
+// services/quizService.js
 private http = axios.create({ baseURL: API_BASE_URL });
 
-async getAllQuizzes(params?: PaginationParams) {
+async getAllQuizzes(params) {
   try {
     const response = await this.http.get('/quizzes', { params });
     return { success: true, data: response.data };
@@ -352,12 +351,12 @@ async getAllQuizzes(params?: PaginationParams) {
 
 ### Step 3: Update API Configuration
 
-```typescript
+```javascript
 // In env file or constants
 export const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
-// services/ApiService.ts
-constructor(baseUrl: string = API_BASE_URL) {
+// services/ApiService.js
+constructor(baseUrl = API_BASE_URL) {
   this.baseUrl = baseUrl;
   // Initialize axios or fetch
 }
@@ -378,21 +377,25 @@ No component code needs to change. Just verify:
 
 All services follow this response format:
 
-```typescript
-interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-  message?: string;
-}
+```javascript
+/**
+ * @typedef {Object} ApiResponse
+ * @template T
+ * @property {boolean} success
+ * @property {T} [data]
+ * @property {string} [error]
+ * @property {string} [message]
+ */
 
-interface PaginatedResponse<T> {
-  data: T[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-}
+/**
+ * @typedef {Object} PaginatedResponse
+ * @template T
+ * @property {T[]} data
+ * @property {number} total
+ * @property {number} page
+ * @property {number} limit
+ * @property {number} totalPages
+ */
 ```
 
 ### Example: Quiz Creation
@@ -431,7 +434,7 @@ interface PaginatedResponse<T> {
 
 ### T8: Quiz Creation & Edit UI
 
-**Location:** `src/pages/QuizEditorPage.tsx`  
+**Location:** `src/pages/QuizEditorPage.js`  
 **Components:** `QuizSettingsPanel`, `QuestionSelector`, `QuizPublishPanel`
 
 **Features:**
@@ -449,7 +452,7 @@ interface PaginatedResponse<T> {
 
 ### T9: Question CRUD & Import
 
-**Location:** `src/pages/QuestionManagementPage.tsx`  
+**Location:** `src/pages/QuestionManagementPage.js`  
 **Components:** `QuestionForm`, `FileUpload`, `ImportErrorView`
 
 **Features:**
@@ -470,7 +473,7 @@ interface PaginatedResponse<T> {
 
 ### T10: Question Bank UI
 
-**Location:** `src/pages/QuestionBankPage.tsx`  
+**Location:** `src/pages/QuestionBankPage.js`  
 **Components:** `FilterBar`, `QuestionPreview`, `Table`, `Pagination`
 
 **Features:**
@@ -494,47 +497,47 @@ interface PaginatedResponse<T> {
 
 ### Adding a New Feature
 
-**1. Define Types** (`src/types/index.ts`)
-```typescript
-interface NewEntity {
-  id: string;
-  name: string;
-  // ...
-}
+**1. Define Types** (`src/types/index.js`)
+```javascript
+/**
+ * @typedef {Object} NewEntity
+ * @property {string} id
+ * @property {string} name
+ */
 ```
 
-**2. Create Service** (`src/services/newService.ts`)
-```typescript
+**2. Create Service** (`src/services/newService.js`)
+```javascript
 class NewService extends ApiService {
-  async getAllItems(): Promise<...> { }
-  async createItem(data): Promise<...> { }
+  async getAllItems() { /* ... */ }
+  async createItem(data) { /* ... */ }
 }
 ```
 
-**3. Create Hook** (`src/hooks/index.ts`)
-```typescript
+**3. Create Hook** (`src/hooks/index.js`)
+```javascript
 export const useNewItems = () => {
   // Use service, manage state
 };
 ```
 
-**4. Build Component** (`src/components/new/NewComponent.tsx`)
-```typescript
+**4. Build Component** (`src/components/new/NewComponent.js`)
+```javascript
 const NewComponent = () => {
   const { data, loading } = useNewItems();
   return <div>{/* Render component */}</div>;
 };
 ```
 
-**5. Add Page** (`src/pages/NewPage.tsx`)
-```typescript
+**5. Add Page** (`src/pages/NewPage.js`)
+```javascript
 export const NewPage = () => {
   return <div><NewComponent /></div>;
 };
 ```
 
-**6. Add Route** (`src/App.tsx`)
-```typescript
+**6. Add Route** (`src/App.js`)
+```javascript
 <Route path="/new" element={<NewPage />} />
 ```
 
@@ -579,7 +582,7 @@ REACT_APP_NODE_ENV=production
 ### Common Issues
 
 **Q: Mock data not showing?**
-A: Check `src/mock/data.ts` - ensure mock data is populated
+A: Check `src/mock/data.js` - ensure mock data is populated
 
 **Q: Services not returning data?**
 A: Verify service methods are being called in hooks correctly
@@ -588,7 +591,7 @@ A: Verify service methods are being called in hooks correctly
 A: Ensure you're calling `refetch()` or updating state properly
 
 **Q: Types not matching?**
-A: Check `src/types/index.ts` - ensure all interfaces match your API
+A: Check `src/types/index.js` - ensure all type definitions match your API
 
 ---
 
@@ -627,10 +630,10 @@ A: Check `src/types/index.ts` - ensure all interfaces match your API
 
 ## Support & Documentation
 
-- **TypeScript Types:** See `src/types/index.ts`
+- **Type Definitions:** See `src/types/index.js`
 - **Service Documentation:** See individual service files
 - **Component Props:** Check component files for prop interfaces
-- **Configuration:** See `src/constants/index.ts`
+- **Configuration:** See `src/constants/index.js`
 
 ---
 

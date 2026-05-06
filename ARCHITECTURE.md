@@ -74,7 +74,7 @@ Design mock data to exactly match expected backend API responses:
 - Structure nested objects like production
 
 ### Example
-```typescript
+```javascript
 // Good: Matches API structure
 {
   id: "quiz-123",
@@ -162,38 +162,40 @@ Create centralized utility functions:
 
 ---
 
-## ADR-006: TypeScript for Type Safety
+## ADR-006: JavaScript with JSDoc for Code Clarity
 
 **Status:** Implemented  
 **Date:** 2024-01-23
 
 ### Decision
-Use TypeScript with strict mode for:
-- Type safety
+Use JavaScript (ES6+) with JSDoc annotations for:
+- Modern syntax
 - Better IDE support
 - Self-documenting code
 - Early error detection
 
 ### Example Type Definitions
-```typescript
-interface Quiz {
-  id: string;
-  title: string;
-  questions: Question[];
-  settings: QuizSettings;
-  // ...
-}
+```javascript
+/**
+ * @typedef {Object} Quiz
+ * @property {string} id
+ * @property {string} title
+ * @property {Question[]} questions
+ * @property {QuizSettings} settings
+ */
 
-interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-}
+/**
+ * @template T
+ * @typedef {Object} ApiResponse
+ * @property {boolean} success
+ * @property {T} [data]
+ * @property {string} [error]
+ */
 ```
 
 ### Consequences
-✅ Fewer runtime errors  
-✅ Better developer experience  
+✅ Lighter codebase (no compilation step)  
+✅ Good developer experience  
 ✅ Self-documenting code  
 ✅ Easier refactoring  
 
@@ -202,16 +204,16 @@ interface ApiResponse<T> {
 ## Migration Path: Mock → API
 
 ### Phase 1: Current State (Mock)
-```typescript
-// services/quizService.ts
+```javascript
+// services/quizService.js
 async getAllQuizzes() {
   return this.simulateApiCall({...mockData});
 }
 ```
 
 ### Phase 2: Real API
-```typescript
-// services/quizService.ts
+```javascript
+// services/quizService.js
 async getAllQuizzes() {
   try {
     const response = await this.http.get('/quizzes');
@@ -281,7 +283,7 @@ async getAllQuizzes() {
 ### Code Quality
 - ESLint configured
 - Prettier for formatting
-- TypeScript strict mode
+- JSDoc annotations for code clarity
 - Clear component APIs
 
 ### Documentation

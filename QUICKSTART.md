@@ -30,8 +30,8 @@ src/
 ├── mock/           → Mock data (gets replaced by real API later)
 ├── utils/          → Utility functions
 ├── constants/      → Constants and configurations
-├── types/          → TypeScript type definitions
-└── App.tsx         → Main app component with routing
+├── types/          → Type definitions (JSDoc)
+└── App.js          → Main app component with routing
 ```
 
 ## Common Tasks
@@ -74,7 +74,7 @@ REACT_APP_API_URL=http://localhost:5000/api
 - Check browser DevTools (F12)
 
 ### Check Mock Data
-Edit `src/mock/data.ts` to add/modify mock data
+Edit `src/mock/data.js` to add/modify mock data
 
 ### Common Issues
 
@@ -102,5 +102,5 @@ Deploy `dist/` folder to:
 
 1. Check SETUP_README.md for detailed integration guide
 2. Check ARCHITECTURE.md for design decisions
-3. Review component TypeScript interfaces for prop documentation
+3. Review component JSDoc comments for prop documentation
 4. Check service files for available methods
